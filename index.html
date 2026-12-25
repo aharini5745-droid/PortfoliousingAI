@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Title and Meta Description for SEO -->
+    <title>Harini | Full-Stack 3D Interactive Portfolio</title>
+    <meta name="description" content="Stunning 3D interactive portfolio of Harini, a Full Stack Developer specializing in high-performance web systems, Three.js, React, Node.js, and Cloud Infrastructure." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Background 3D Canvas Container -->
+    <div id="three-container"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+    <!-- Interactive 3D Node Tooltip -->
+    <div id="node-tooltip" class="node-tooltip hidden">
+      <div class="tooltip-header">
+        <span class="tooltip-icon">✦</span>
+        <span class="tooltip-category" id="tooltip-cat">Frontend</span>
+      </div>
+      <div class="tooltip-title" id="tooltip-name">React</div>
+      <div class="tooltip-status">SYSTEM INTEGRITY: <span class="status-active">100% ONLINE</span></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-logo" id="nav-logo">
+        <span class="logo-accent">✦</span> HARINI
+      </div>
+      <nav class="nav-links">
+        <a href="#hero" class="nav-link active" id="lnk-hero">HOME</a>
+        <a href="#about" class="nav-link" id="lnk-about">ABOUT</a>
+        <a href="#projects" class="nav-link" id="lnk-projects">PROJECTS</a>
+        <a href="#contact" class="nav-link" id="lnk-contact">TERMINAL</a>
+      </nav>
+    </header>
+
+    <!-- Main App Container overlaying the canvas -->
+    <main id="app">
+      
+      <!-- HERO SECTION -->
+      <section id="hero" class="section hero-sec">
+        <div class="glass-panel hero-panel">
+          <div class="panel-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="panel-body">
+            <h2 style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--color-cyan); font-weight: 500; letter-spacing: 0.5px; margin-bottom: 0.3rem;">Hi, I am Harini</h2>
+            <h1 class="glitch-text" data-text="FULL STACK DEVELOPER" style="margin-top: 0.2rem;">FULL STACK DEVELOPER</h1>
+            <p class="hero-subtitle">Building robust backends and interactive 3D frontends. I architect systems that scale and design interfaces that inspire.</p>
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary" id="btn-inspect">INSPECT ARCHITECTURE</a>
+              <a href="#contact" class="btn btn-secondary" id="btn-terminal">UPLINK CONNECTION</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="scroll-indicator" id="scroll-indicator">
+          <span class="scroll-arrow">▼</span> SCROLL TO INITIALIZE ORBITAL SCAN
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="section about-sec">
+        <div class="glass-panel about-panel">
+          <div class="panel-header">
+            <span class="panel-title">biography.sh</span>
+          </div>
+          <div class="panel-body">
+            <div class="grid-2col">
+              <div class="bio-text">
+                <h3>ABOUT</h3>
+                <p>Hello! I am Harini, a full-stack developer who thrives at the intersection of technical architecture and visual design. I design, optimize, and build complete software lifecycles.</p>
+                <p>My interest in software development spans complex data pipelines, distributed systems, and real-time interactive computer graphics. I believe in web software that is both technically bulletproof and visually striking.</p>
+                
+                <div class="bio-skills" style="margin-top: 2rem; pointer-events: auto;">
+                  <h4 style="font-family: var(--font-mono); font-size: 11px; color: var(--color-cyan); margin-bottom: 0.8rem; letter-spacing: 1px;">CORE SKILLS</h4>
+                  <div class="skills-grid" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span class="hero-tag" style="border-color: var(--color-cyan); color: var(--color-text-primary);">React</span>
+                    <span class="hero-tag" style="border-color: var(--color-cyan); color: var(--color-text-primary);">Next.js</span>
+                    <span class="hero-tag" style="border-color: var(--color-cyan); color: var(--color-text-primary);">JavaScript</span>
+                    <span class="hero-tag" style="border-color: var(--color-cyan); color: var(--color-text-primary);">Python</span>
+                    <span class="hero-tag" style="border-color: var(--color-purple); color: var(--color-text-primary);">Flask</span>
+                    <span class="hero-tag" style="border-color: var(--color-purple); color: var(--color-text-primary);">Express.js</span>
+                    <span class="hero-tag" style="border-color: var(--color-purple); color: var(--color-text-primary);">SQL</span>
+                    <span class="hero-tag" style="border-color: var(--color-purple); color: var(--color-text-primary);">MongoDB</span>
+                    <span class="hero-tag" style="border-color: var(--color-cyan); color: var(--color-text-primary);">LinkedIn</span>
+                  </div>
+                </div>
+              </div>
+              <div class="profile-column">
+                <div class="hero-profile-container">
+                  <div class="profile-ring-outer"></div>
+                  <div class="profile-ring-inner"></div>
+                  <div class="profile-img-wrapper">
+                    <img src="/profile.jpg" class="hero-profile-img" alt="Harini Portrait" />
+                    <div class="profile-scanline"></div>
+                  </div>
+                </div>
+                <div class="profile-details-hud">
+                  <div class="hud-sec collapsed">
+                    <span class="hud-sec-title clickable">ABOUT ME</span>
+                    <div class="hud-sec-content">
+                      <div class="hud-item" style="border-left: 2px solid var(--color-cyan); padding-left: 8px;">
+                        <span class="hud-item-title" style="font-size: 13px; font-family: var(--font-mono); color: var(--color-text-primary); font-weight: bold;">A.HARINI</span>
+                        <span class="hud-item-desc" style="color: var(--color-cyan); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; display: block;">Full Stack Developer</span>
+                        <a href="mailto:a.harini5745@gmail.com" class="footer-link" style="color: var(--color-purple); text-shadow: 0 0 5px var(--color-purple-glow); font-family: var(--font-mono); font-size: 11px; text-decoration: none; font-weight: bold; display: block; margin-top: 6px; pointer-events: auto;">a.harini5745@gmail.com</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hud-sec collapsed">
+                    <span class="hud-sec-title clickable">EDUCATION</span>
+                    <div class="hud-sec-content">
+                      <div class="hud-item">
+                        <span class="hud-item-title">M.Sc. Computer Science</span>
+                        <span class="hud-item-desc">Periyar University Salem | 2025-2027</span>
+                      </div>
+                      <div class="hud-item">
+                        <span class="hud-item-title">B.Sc. Computer Science</span>
+                        <span class="hud-item-desc">National College Trichy | 2022-2025</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hud-sec collapsed">
+                    <span class="hud-sec-title clickable">CERTIFICATION</span>
+                    <div class="hud-sec-content">
+                      <div class="hud-item" style="border-color: var(--color-purple);">
+                        <span class="hud-item-title">R Tool Programming</span>
+                      </div>
+                      <div class="hud-item" style="border-color: var(--color-purple);">
+                        <span class="hud-item-title">Python Full Stack Developer</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="section projects-sec">
+        <h2 class="section-title">PROJECTS</h2>
+        <p class="section-subtitle">A collection of full-stack implementations featuring real-time data flow, high concurrency, and advanced visuals.</p>
+        
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card glass-panel" id="proj-hrinterview">
+            <div class="project-img-placeholder">
+              <span class="proj-glow-icon">⚛</span>
+              <div class="img-mesh-overlay"></div>
+            </div>
+            <div class="panel-body proj-body">
+              <div class="proj-meta">
+                <span class="proj-cat">ARTIFICIAL INTELLIGENCE</span>
+                <span class="status-dot active"></span>
+              </div>
+              <h3>AI HR Interviewer</h3>
+              <p>An intelligent platform conducting automated chat and voice-based HR interviews, analyzing candidate responses, performing sentiment analysis, and rating alignment.</p>
+              <div class="proj-tags">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Gemini API</span>
+                <span>WebSockets</span>
+              </div>
+              <div class="proj-links">
+                <a href="#" class="btn btn-sm btn-primary" id="demo-interview">LIVE SYSTEM</a>
+                <a href="#" class="btn btn-sm btn-secondary" id="git-interview">SOURCE</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card glass-panel" id="proj-compiler">
+            <div class="project-img-placeholder">
+              <span class="proj-glow-icon">⚡</span>
+              <div class="img-mesh-overlay"></div>
+            </div>
+            <div class="panel-body proj-body">
+              <div class="proj-meta">
+                <span class="proj-cat">DEVELOPER TOOLS</span>
+                <span class="status-dot active"></span>
+              </div>
+              <h3>Online Code Compiler</h3>
+              <p>A browser-based IDE and sandboxed code execution system letting users edit, compile, and run code in Python, JS, and C++ with real-time terminal log outputs.</p>
+              <div class="proj-tags">
+                <span>Next.js</span>
+                <span>Node.js</span>
+                <span>Docker</span>
+                <span>xterm.js</span>
+              </div>
+              <div class="proj-links">
+                <a href="#" class="btn btn-sm btn-primary" id="demo-compiler">LIVE SYSTEM</a>
+                <a href="#" class="btn btn-sm btn-secondary" id="git-compiler">SOURCE</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card glass-panel" id="proj-foodorder">
+            <div class="project-img-placeholder">
+              <span class="proj-glow-icon">🛒</span>
+              <div class="img-mesh-overlay"></div>
+            </div>
+            <div class="panel-body proj-body">
+              <div class="proj-meta">
+                <span class="proj-cat">E-COMMERCE</span>
+                <span class="status-dot active"></span>
+              </div>
+              <h3>ByteBite Delivery</h3>
+              <p>A responsive food delivery web application featuring interactive menus, instant cart operations, payment processing pipelines, and live order tracking stats.</p>
+              <div class="proj-tags">
+                <span>React</span>
+                <span>Python</span>
+                <span>PostgreSQL</span>
+                <span>FastAPI</span>
+              </div>
+              <div class="proj-links">
+                <a href="#" class="btn btn-sm btn-primary" id="demo-food">LIVE SYSTEM</a>
+                <a href="#" class="btn btn-sm btn-secondary" id="git-food">SOURCE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section contact-sec">
+        <div class="glass-panel contact-panel">
+          <div class="panel-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="panel-title">secure_terminal_uplink.sh</span>
+          </div>
+          <div class="panel-body">
+            <div class="terminal-intro">
+              <p>ESTABLISHING ENCRYPTED SHELL CONNECTION TO HARINI...</p>
+              <p>INPUT INSTRUCTIONS: SPECIFY PACKET DATA AND EXECUTE DISPATCH.</p>
+            </div>
+            
+            <form id="contact-form" class="terminal-form" autocomplete="off">
+              <div class="form-row">
+                <span class="prompt-arrow">> NAME: </span>
+                <input type="text" id="form-name" required placeholder="GUEST_USER" />
+              </div>
+              <div class="form-row">
+                <span class="prompt-arrow">> EMAIL: </span>
+                <input type="email" id="form-email" required placeholder="GUEST@DOMAIN.COM" />
+              </div>
+              <div class="form-row message-row">
+                <span class="prompt-arrow">> MESSAGE: </span>
+                <textarea id="form-message" required placeholder="Type your secure message packet here..."></textarea>
+              </div>
+              <div class="form-row submit-row">
+                <button type="submit" class="btn btn-primary" id="btn-dispatch">DISPATCH PACKET</button>
+              </div>
+            </form>
+            
+            <div class="terminal-output" id="terminal-output">
+              <div class="output-line text-muted">> STANDBY - LINK STABLE</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-copy">HARINI.DEV PORTFOLIO v2026.06 | ALL CHANNELS SECURED</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link" id="lnk-linkedin">LINKEDIN</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
